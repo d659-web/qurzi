@@ -11,85 +11,10 @@
 <meta property="og:description" content="Create custom QR codes in seconds. 22 types, logo, colors, PNG, JPG, SVG and PDF. No signup.">
 <meta name="theme-color" content="#4f46e5">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Qurzi","description":"Free QR code generator with 22 QR types, custom colors, logo and PNG, JPG, SVG and PDF download.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["22 QR code types including UPI, WiFi, WhatsApp and vCard","Custom colors, dot and corner styles, logo","Download as PNG, JPG, SVG or PDF","No signup, runs in your browser"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Qurzi really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no limit on how many QR codes you create, and no signup."}},{"@type":"Question","name":"Do my QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. These are static QR codes, so the data is stored inside the code itself and it works forever."}},{"@type":"Question","name":"Do you store my data?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is generated in your browser. History and favorites stay on your device only."}},{"@type":"Question","name":"Can I add my logo?","acceptedAnswer":{"@type":"Answer","text":"Yes. Upload a PNG or JPG. Error correction switches to High so the code still scans."}}]}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7ff;--card:#fff;--tx:#0a0e2a;--mut:#5b6080;--bd:#e3e6f5;--pri:#4f46e5;--soft:#eef0ff;--g:linear-gradient(135deg,#00aeff,#6a0dff);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e22;--card:#141833;--tx:#eef0ff;--mut:#9aa0c8;--bd:#262b52;--pri:#818cf8;--soft:#1d2250}}
-:root[data-theme="dark"]{--bg:#0b0e22;--card:#141833;--tx:#eef0ff;--mut:#9aa0c8;--bd:#262b52;--pri:#818cf8;--soft:#1d2250}
-html{scroll-padding-top:70px}
-*{box-sizing:border-box}
-body{margin:0;font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:11}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--bd)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
-.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--tx)}
-.mark{width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
-nav a{color:var(--mut);text-decoration:none;margin:0 10px;font-size:15px}
-nav a:hover{color:var(--pri)}
-button,select,input,textarea{font:inherit;color:var(--tx)}
-.ic{background:none;border:1px solid var(--bd);border-radius:10px;width:38px;height:38px;cursor:pointer;background:var(--card)}
-.hero{text-align:center;padding:56px 0 34px}
-h1{font-size:clamp(34px,6vw,62px);line-height:1.05;margin:0 0 14px;letter-spacing:-.03em}
-.hero p{color:var(--mut);max-width:560px;margin:0 auto;font-size:18px}
-.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.main{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:18px}
-.card h2,.card h3{margin:0 0 12px;font-size:17px}
-.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
-.t{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 4px;cursor:pointer;font-size:13px;text-align:center}
-.t span{display:block;font-size:20px}
-.t.on{border-color:var(--pri);background:var(--soft);color:var(--pri);font-weight:500}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input[type=text],input[type=number],input[type=datetime-local],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.col{display:flex;gap:8px;align-items:center}
-input[type=color]{width:42px;height:40px;padding:2px;border:1px solid var(--bd);border-radius:9px;background:var(--bg)}
-input[type=range]{width:100%;accent-color:var(--pri)}
-.side{position:sticky;top:76px}
-#qr{display:grid;place-items:center;min-height:260px;border-radius:10px;background:var(--bg);overflow:hidden}
-#qr canvas{max-width:100%;height:auto}
-#ph{color:var(--mut);text-align:center;padding:20px}
-.fmt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-.fmt button{padding:8px 0;border:1px solid var(--bd);border-radius:9px;background:var(--card);cursor:pointer}
-.fmt button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.btn{width:100%;padding:12px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:700;cursor:pointer;font-size:15px}
-.btn.o{background:var(--card);color:var(--tx);border:1px solid var(--bd);margin-top:8px;font-weight:500}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.warn{color:#b45309;font-size:13px;margin-top:8px;display:none}
-.err{color:#dc2626;font-size:13px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.it{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.it small{display:block;color:var(--mut);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it button{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:4px 9px;cursor:pointer;margin-left:4px}
-.mut{color:var(--mut);font-size:14px}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:10px 0 40px}
-.feat .card{margin:0}
-.feat h3{margin:0 0 6px}.feat p{margin:0;color:var(--mut);font-size:15px}
-h2.sec{font-size:30px;text-align:center;margin:44px 0 6px;letter-spacing:-.02em}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{cursor:pointer;font-weight:500}
-details p{color:var(--mut);margin:10px 0 0}
-footer{border-top:1px solid var(--bd);background:var(--card);padding:28px 0;margin-top:50px;text-align:center;color:var(--mut);font-size:14px}
-#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.bc{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--tx);display:block}
-.cv{height:120px;background:var(--g);display:grid;place-items:center;font-size:44px}
-.bc .b{padding:16px}.cat{color:var(--pri);font-size:12px;font-weight:700;text-transform:uppercase}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips button{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:6px 14px;cursor:pointer}.chips .on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.prose{max-width:720px;margin:0 auto;padding:32px 0}.prose h2{font-size:22px;margin:26px 0 8px}.prose p,.prose li{color:var(--mut);font-size:17px}.prose a{color:var(--pri)}
-footer a{color:var(--mut);margin:0 8px}
-@media(max-width:860px){.main,.two{grid-template-columns:1fr}.side{position:static}nav{overflow-x:auto;white-space:nowrap}nav a{margin:0 6px}.brand span:last-child{display:none}}
-</style>
+<link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#top"><span class="mark">Q</span>Qurzi</a>
-<nav><a href="#top">Home</a><a href="#why">Features</a><a href="#faq">FAQ</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<button class="ic" id="theme" aria-label="Toggle dark mode">🌓</button>
-</div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span class="mark">Q</span>Qurzi</a><nav><a href="./">Home</a><a href="./blog/">Blog</a><a href="./about.html">About</a><a href="./contact.html">Contact</a></nav><button class="ic" id="theme" aria-label="Toggle dark mode">🌓</button></div></header>
 
 <main class="wrap" id="top">
 <section class="hero">
@@ -143,6 +68,9 @@ footer a{color:var(--mut);margin:0 8px}
 <div class="card"><h3>Save favorites</h3><p>Keep the QR codes you use most one tap away.</p></div>
 </div>
 
+<h2 class="sec">From the blog</h2>
+<p style="text-align:center"><a href="./blog/upi-payment-qr-code.html">How to create a UPI payment QR code</a> · <a href="./blog/qr-code-printing-best-practices.html">QR code best practices for printing</a> · <a href="./blog/wifi-qr-code.html">How to share WiFi with a QR code</a> · <a href="./blog/">All articles</a></p>
+
 <h2 class="sec" id="faq">Frequently asked questions</h2>
 <div style="max-width:720px;margin:20px auto 0">
 <details><summary>Is Qurzi really free?</summary><p>Yes. There is no limit on how many QR codes you create, and no signup.</p></details>
@@ -154,10 +82,10 @@ footer a{color:var(--mut);margin:0 8px}
 </div>
 </main>
 
-<main class="wrap" id="pg" hidden></main>
-<footer><div class="wrap"><p><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></p>© 2026 Qurzi · Your data never leaves your browser.</div></footer>
+<footer><div class="wrap"><p><a href="./blog/">Blog</a><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a></p>© 2026 Qurzi · Your data never leaves your browser.</div></footer>
 <div id="toast" role="status"></div>
 
+<script src="./assets/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -259,39 +187,7 @@ function drawLists(){
  for(const [k,id,em] of [['qz_rec','#rec','No recent QR codes. Generate one to get started.'],['qz_fav','#fav','No favorites yet. Save your frequently used QR codes here.']]){
   const a=ls(k);$(id).innerHTML=a.length?a.map((x,i)=>`<div class="it"><div>${T[x.type]?.i||''} ${x.type}<small>${new Date(x.t).toLocaleDateString()} · ${Object.values(x.vals).join(' ')||''}</small></div><div><button data-act="use" data-k="${k}" data-i="${i}">Restore</button><button data-act="del" data-k="${k}" data-i="${i}" aria-label="Delete">✕</button></div></div>`).join(''):`<p class="mut">${em}</p>`}
 }
-$('#theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';try{localStorage.setItem('qz_theme',d.dataset.theme)}catch(e){}};
-try{const t=localStorage.getItem('qz_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
-/* ===== Pages, blog and router ===== */
-const CONTACT_EMAIL='your-email@example.com'; // replace with your real email
-const B=[
-{s:'what-is-a-qr-code',i:'🔳',c:'QR Code Guides',d:'Dec 3, 2026',r:3,t:'What is a QR code and how does it work?',x:'The basics: modules, static vs dynamic codes and error correction.',h:`<p>A QR code is a square grid of black and white dots, called modules, that stores data such as a web address, a phone number or WiFi details. A phone camera reads the pattern and acts on the data instantly.</p><h2>Static vs dynamic</h2><p>Qurzi makes static codes: the data is written into the pattern itself. They never expire, need no server and cost nothing. Dynamic codes point to a short link that can be changed later, which helps with tracking, but they depend on a service staying online.</p><h2>Error correction</h2><p>QR codes carry extra data so they still scan when partly damaged or covered. The four levels recover roughly 7% (Low), 15% (Medium), 25% (Quartile) and 30% (High) of the code. Higher levels make the pattern denser, so use High mainly when you add a logo.</p><h2>What can you put in one?</h2><p>Links, plain text, email, phone numbers, SMS, WhatsApp chats, WiFi logins, locations, contact cards, events and UPI payments.</p>`},
-{s:'upi-payment-qr-code',i:'₹',c:'Payments',d:'Dec 2, 2026',r:3,t:'How to create a UPI payment QR code',x:'Make a QR that opens any UPI app with your details filled in.',h:`<p>A UPI QR code simply holds a payment link in the format <b>upi://pay?pa=...&amp;pn=...</b>. When a customer scans it with any UPI app, the app opens the payment page, and they confirm and enter their PIN.</p><h2>What you need</h2><p>The UPI specification lists two mandatory fields: the payee UPI ID (<b>pa</b>) and the payee name (<b>pn</b>). Amount (<b>am</b>), a note (<b>tn</b>) and currency (<b>cu=INR</b>) are optional.</p><h2>Steps in Qurzi</h2><ol><li>Choose the <b>UPI Payment</b> type.</li><li>Enter your UPI ID and the name shown to the payer.</li><li>Leave the amount empty so the payer enters it, or fill it for a fixed price.</li><li>Download as PNG, or SVG/PDF for printing.</li></ol><h2>Before you print</h2><p>Scan it with two different UPI apps and send yourself a small test payment. Remember this is a personal static QR: for a shop that needs payment tracking and reconciliation, use the QR provided by your bank or payment provider.</p>`},
-{s:'qr-code-printing-best-practices',i:'🖨️',c:'QR Code Guides',d:'Dec 1, 2026',r:4,t:'QR code best practices for printing',x:'Size, quiet zone, contrast and file format for codes that scan first time.',h:`<p>A QR code that fails to scan is worse than none. Most failures come from a few avoidable mistakes.</p><h2>Size</h2><p>Guides commonly recommend at least 2 x 2 cm, not counting the white border, and bigger when people scan from further away. For a poster, go much larger.</p><h2>Quiet zone</h2><p>Keep an empty border of at least four modules on every side. Do not let text, boxes or photos touch the code.</p><h2>Contrast</h2><p>Use dark dots on a light background. A contrast ratio of at least 4:1 is the usual minimum, and inverted (light on dark) codes fail on many scanners.</p><h2>File format</h2><p>Download <b>SVG</b> or <b>PDF</b> for print, because they stay sharp at any size. A small PNG gets blurry when enlarged.</p><h2>Always test</h2><p>Scan the printed proof with two or three different phones before printing a big batch. Textured or glossy surfaces need extra size and High error correction.</p>`},
-{s:'qr-codes-for-restaurants',i:'🍽️',c:'Restaurant',d:'Nov 30, 2026',r:3,t:'QR codes for restaurants: a simple guide',x:'Digital menus, table codes and UPI payment, set up in minutes.',h:`<p>QR codes let guests see the menu and pay from their own phone, with no app to install.</p><h2>Menu QR</h2><p>Upload your menu as a PDF or web page, then make a <b>URL</b> QR code that points to it. If you change prices later, replace the file at the same link and the printed code keeps working.</p><h2>Payment QR</h2><p>Add a <b>UPI Payment</b> code on the bill folder or counter so guests can pay quickly.</p><h2>Placement tips</h2><ul><li>Print on table tents or stickers at a comfortable scanning distance.</li><li>Add a short line such as “Scan for menu” so people know what to do.</li><li>Print the web address in small text below the code as a backup.</li><li>Use matte material to avoid glare under restaurant lights.</li></ul>`},
-{s:'wifi-qr-code',i:'📶',c:'Technology',d:'Nov 28, 2026',r:2,t:'How to share WiFi with a QR code',x:'Let guests join your network by scanning, without typing the password.',h:`<p>A WiFi QR code stores your network name, password and security type. Guests scan it with their camera and tap to join.</p><h2>Steps</h2><ol><li>Pick the <b>WiFi</b> type in Qurzi.</li><li>Enter the exact network name and password, and choose the security type (usually WPA).</li><li>Download and print it, or save it on your phone.</li></ol><h2>Stay safe</h2><p>Anyone who scans the code can read the password inside it. Put the code on a separate <b>guest network</b> and change the password if you ever need to revoke access.</p>`}
-];
-const cats=['All',...new Set(B.map(p=>p.c))];
-const bcard=p=>`<a class="bc" href="#post-${p.s}"><div class="cv">${p.i}</div><div class="b"><span class="cat">${p.c}</span> <span class="mut">· ${p.d} · ${p.r} min read</span><h3 style="margin:8px 0 6px">${p.t}</h3><p class="mut" style="margin:0">${p.x}</p></div></a>`;
-const postV=p=>`<div class="prose"><p class="mut"><a href="#top">Home</a> › <a href="#blog">Blog</a></p><span class="cat">${p.c}</span><h1 style="font-size:clamp(28px,5vw,42px)">${p.t}</h1><p class="mut">${p.d} · ${p.r} min read</p><div class="cv" style="border-radius:14px;height:150px">${p.i}</div>${p.h}<div class="card" style="text-align:center;margin-top:28px"><h3>Make your own QR code</h3><a class="btn" style="display:block;text-decoration:none" href="#top">Open the generator</a></div><h2>Keep reading</h2><div class="bgrid">${B.filter(x=>x!==p).slice(0,2).map(bcard).join('')}</div></div>`;
-const P={
-blog:()=>`<div style="padding:32px 0"><h1 style="font-size:40px;margin:0 0 6px">Qurzi Blog</h1><p class="mut">Guides and tips on QR codes for businesses and individuals.</p><input type="text" id="blq" placeholder="Search articles..." aria-label="Search articles" style="max-width:380px;margin:12px 0"><div class="chips" id="blc"></div><div class="bgrid" id="blgrid"></div></div>`,
-about:()=>`<div class="prose"><h1>About Qurzi</h1><p>Qurzi is a free QR code generator built to be fast, simple and private. Pick a type, type your details, style the code and download it. No account, no limits.</p><h2>What makes it different</h2><ul><li>22 QR types, including UPI payments, WiFi, WhatsApp and vCard.</li><li>Custom colors, shapes and your own logo.</li><li>PNG, JPG, SVG and PDF downloads.</li></ul><h2>Privacy promise</h2><p>Your QR codes are generated inside your browser. We do not upload or store what you type. Recent codes and favorites are saved only on your own device.</p></div>`,
-contact:()=>`<div class="prose"><h1>Contact</h1><p>Questions, feedback or a feature request? Send us a message and your email app will open with it ready to send.</p><form id="cf" class="card" novalidate><label for="cn">Name</label><input type="text" id="cn"><label for="ce">Email</label><input type="text" id="ce" inputmode="email"><label for="cm">Message</label><textarea id="cm" rows="5"></textarea><p class="err" id="cerr" role="alert"></p><button class="btn" type="submit">Send message</button></form></div>`,
-privacy:()=>`<div class="prose"><h1>Privacy Policy</h1><p>Last updated: December 3, 2026.</p><h2>What we collect</h2><p>Qurzi does not ask for an account and does not send the data you enter to any server. QR codes are generated in your browser.</p><h2>Stored on your device</h2><p>Your recent codes, favorites and light/dark choice are kept in your browser storage. You can clear them with the Clear all buttons or by clearing site data.</p><h2>Third-party services</h2><p>The page loads fonts from Google Fonts and code libraries from public CDNs (jsDelivr and cdnjs). Those providers can see standard request information such as your IP address.</p><h2>Changes</h2><p>If we add analytics or ads, we will update this page first. Contact us from the Contact page with any question.</p></div>`,
-terms:()=>`<div class="prose"><h1>Terms of Use</h1><p>Last updated: December 3, 2026.</p><h2>Use of the service</h2><p>Qurzi is free to use for personal and commercial purposes. Do not use it to create codes that link to illegal, harmful or deceptive content.</p><h2>Your responsibility</h2><p>You are responsible for the content of the QR codes you create. Always test a code before printing or sharing it, especially payment codes.</p><h2>No warranty</h2><p>The service is provided as is, without warranties. We are not liable for losses caused by incorrect codes, scanning failures or downtime.</p><h2>Static codes</h2><p>Codes made here contain their data directly and do not expire, but the web pages they point to are not controlled by us.</p></div>`};
-const TT={blog:'Blog',about:'About',contact:'Contact',privacy:'Privacy Policy',terms:'Terms of Use'},T0=document.title;
-function initBlog(){let c='All',q='';const g=()=>{$('#blgrid').innerHTML=B.filter(p=>(c==='All'||p.c===c)&&(p.t+p.x).toLowerCase().includes(q)).map(bcard).join('')||'<p class="mut">No articles found.</p>'};
-$('#blc').innerHTML=cats.map(k=>`<button class="${k===c?'on':''}">${k}</button>`).join('');
-$('#blc').onclick=e=>{const b=e.target.closest('button');if(!b)return;c=b.textContent;[...$('#blc').children].forEach(x=>x.classList.toggle('on',x===b));g()};
-$('#blq').oninput=e=>{q=e.target.value.toLowerCase();g()};g()}
-function initContact(){$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),em=$('#ce').value.trim(),m=$('#cm').value.trim();
-if(!n||!/^\S+@\S+\.\S+$/.test(em)||m.length<5){$('#cerr').textContent='Please enter your name, a valid email and a message.';return}
-$('#cerr').textContent='';location.href='mailto:'+CONTACT_EMAIL+'?subject='+E('Qurzi message from '+n)+'&body='+E(m+'\n\nFrom: '+em)}}
-function route(){const h=location.hash.slice(1),pg=$('#pg'),post=B.find(p=>'post-'+p.s===h);
-if(P[h]||post){$('#top').hidden=true;pg.hidden=false;pg.innerHTML=post?postV(post):P[h]();document.title=(post?post.t:TT[h])+' – Qurzi';scrollTo(0,0);if(h==='blog')initBlog();if(h==='contact')initContact()}
-else{pg.hidden=true;$('#top').hidden=false;document.title=T0;const e=h&&document.getElementById(h);if(e)e.scrollIntoView();else if(!h)scrollTo(0,0)}}
-addEventListener('hashchange',route);
-drawTypes();drawForm();drawLists();route();
+drawTypes();drawForm();drawLists();
 </script>
 </body>
 </html>
